@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>유박사 가족 전용 AI 음성 멘토</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- 가족 전용 잠금 화면 -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-badge">🔒 가족 전용 비공개 공간</div>
+      <h1>유박사 AI 음성 멘토</h1>
+      <p>사모님과 아드님(유지환)을 위해<br />유박사님의 목소리와 운영 노하우를 담아둔 공간입니다.</p>
+      <input id="passInput" class="lock-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" />
+      <button id="unlockBtn" class="btn-primary" type="button">입장하기</button>
+      <div id="lockErr" class="lock-err"></div>
+    </div>
+  </div>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <span>🔒 FAMILY PRIVATE · YOOBAKSA VOICE MENTOR</span>
+      <span>아이디어컨설팅연구소</span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">YOOBAKSA DIGITAL TWIN · FAMILY ARCHIVE</div>
+      <h1>유박사 AI 음성 멘토</h1>
+      <p>아빠의 목소리로 듣는 쉬운 사업 강의 &amp; 말로 물어보는 가족 전용 Q&amp;A</p>
+    </div>
+  </header>
+
+  <div class="app-wrap">
+
+    <div class="tabs">
+      <button id="tabLecture" class="tab-btn active" type="button">🎧 유박사 음성 강의 (5강)</button>
+      <button id="tabQa" class="tab-btn" type="button">🎤 말로 물어보기 (Q&amp;A)</button>
+    </div>
+
+    <!-- 탭 1: 음성 강의 -->
+    <section id="panelLecture" class="panel">
+      <div id="lectureList" class="lecture-list"></div>
+    </section>
+
+    <!-- 탭 2: 말로 물어보기 -->
+    <section id="panelQa" class="panel hidden">
+      <div class="mic-box">
+        <button id="micBtn" class="mic-btn" type="button" aria-label="음성으로 질문하기">🎤</button>
+        <div id="micStatus" class="mic-status">마이크 버튼을 누르고 편하게 물어보세요!</div>
+        <div class="text-ask-row">
+          <input id="textAskInput" class="text-ask-input" type="text" placeholder="직접 입력해서 물어보셔도 됩니다..." />
+          <button id="textAskBtn" class="text-ask-btn" type="button">질문</button>
+        </div>
+      </div>
+
+      <div id="quickQs" class="quick-qs"></div>
+
+      <div id="answerCard" class="answer-card hidden">
+        <div id="answerQ" class="answer-q"></div>
+        <div id="answerA" class="answer-a"></div>
+        <button id="answerStopBtn" class="stop-btn" type="button">⏹ 음성 정지</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
